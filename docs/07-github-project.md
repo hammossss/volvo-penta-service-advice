@@ -1,6 +1,8 @@
-# 07 – Plan för GitHub Project
+# 07 – GitHub Project
 
-Detta dokument är underlaget för den riktiga GitHub Project-tavlan. Tavlan skapas när repot har publicerats på GitHub.
+Detta dokument är underlaget för den riktiga [GitHub Project-tavlan](https://github.com/users/hammossss/projects/1).
+
+GitHub reserverar fältnamnet `Type` i den här typen av användarägt Project. Det synliga custom-fältet heter därför `Type (custom)` och innehåller exakt de typer som uppgiften kräver.
 
 ## Fält
 
@@ -9,7 +11,7 @@ Detta dokument är underlaget för den riktiga GitHub Project-tavlan. Tavlan ska
 | Status | Backlog, Ready, In progress, In review, Done |
 | Priority | Must, Should, Could, Won't |
 | Size | XS, S, M, L, XL |
-| Type | Epic, Story, Missbruksberättelse, Task, Design, Docs, Bug |
+| Type (custom) | Epic, Story, Missbruksberättelse, Task, Design, Docs, Bug |
 | Role | Analytiker, Återförsäljarchef, Tekniker, Alla |
 | Iteration | Del A – v49, Del B – v50 |
 
@@ -80,14 +82,14 @@ Varje story kopplas som sub-issue till rätt epic och får värden i samtliga Pr
 ## Fyra Project-vyer
 
 1. **Board:** grupperad efter Status.
-2. **Alla stories:** tabell grupperad per epic med Priority, Size, Role och Iteration.
-3. **Roadmap:** grupperad per Iteration eller datum.
+2. **Tabell per epic:** grupperad per epic med Priority, Size, Role och Iteration.
+3. **Roadmap:** använder start och slut från Iteration.
 4. **Must:** filtrerad på Priority = Must och sorterad per epic.
 
 ## Automatiseringar
 
-- Nya objekt läggs i Backlog.
-- Mergad pull request flyttar kopplat objekt till Done.
+- **Item added to project** är aktiverad och sätter nya objekt till Backlog.
+- **Pull request merged** är aktiverad och sätter kopplat objekt till Done.
 
 ## Arbetsflöde i Del B
 

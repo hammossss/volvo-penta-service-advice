@@ -16,6 +16,7 @@ Volvo Pentas analytiker skickar serviceråd till återförsäljare, men får int
 - [Klickbar enkel prototyp](docs/05-design/prototyp/start.md)
 - [Teknisk plan](docs/06-teknisk-plan.md)
 - [Plan för GitHub Project](docs/07-github-project.md)
+- [GitHub Project – Volvo Penta Serviceråd](https://github.com/users/hammossss/projects/1)
 - [AI-logg](docs/ai-logg.md)
 - [Plats för bilder från GitHub Project](docs/board/README.md)
 
