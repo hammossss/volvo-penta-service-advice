@@ -1,6 +1,6 @@
 # Volvo Penta – återkoppling på serviceråd
 
-Detta repo innehåller Del A av Inlämningsuppgift 1 i kursen Objektorienterad programmering, avancerad.
+Detta repo innehåller Del A 
 
 ## Problem i korthet
 
@@ -22,5 +22,5 @@ Volvo Pentas analytiker skickar serviceråd till återförsäljare, men får int
 
 ## Status
 
-Del A är planerad utan programkod. Kundens svar läggs in efter den 3 december 2026 och kan då ändra krav, prioriteringar och design.
+Del A är planerad utan programkod. 
 
