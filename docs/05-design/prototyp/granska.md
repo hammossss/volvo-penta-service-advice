@@ -3,9 +3,9 @@
 ## SA-102 – Kontrollera oljetryck
 
 - Tekniker: Demo Tekniker
-- Kontrollerat: Oljenivå och givare
-- Resultat: Ingen avvikelse hittades
-- Bedömning: Servicerådet stämde inte denna gång
+- Utfall: Inget fel hittat
+- Vad gjordes: Oljenivå och givare kontrollerades
+- Tidsåtgång: 25 minuter
 
-[Markera som granskad](analytiker.md) · [Behöver mer information](analytiker.md)
+[Avsluta råd](analytiker.md) · [Behöver mer information](analytiker.md)
 

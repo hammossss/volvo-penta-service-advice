@@ -3,9 +3,10 @@
 ## SA-101 – Kontrollera kylvätska
 
 - Prioritet: Hög
-- Status: Nytt
+- Status: Skickat
 - Motor: DEMO-1001
+- Förfallodatum: 2026-12-10
 - Tilldela tekniker: Amir
 
-[Tilldela till Amir](aterforsaljare-tilldelad.md) · [Logga ut](start.md)
+[Tilldela till Amir](aterforsaljare-tilldelad.md) · [Skicka tillbaka till analytiker](analytiker.md) · [Logga ut](start.md)
 

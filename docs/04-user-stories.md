@@ -10,15 +10,15 @@ Som analytiker vill jag skapa ett serviceråd så att återförsäljaren vet vad
 
 - **Givet** att jag är inloggad som analytiker
 - **När** jag fyller i alla obligatoriska uppgifter och sparar
-- **Så** skapas servicerådet med status Nytt
+- **Så** skapas rådet med motor, typ, prioritet, förfallodatum och beskrivning samt får status Skickat
 
 ### US-1.2 – Skicka till rätt återförsäljare (Must)
 
-Som analytiker vill jag välja mottagande återförsäljare så att rådet hamnar rätt.
+Som analytiker vill jag att motorn styr mottagande återförsäljare så att rådet hamnar rätt.
 
 - **Givet** att ett råd är färdigt
-- **När** jag väljer en återförsäljare och skickar
-- **Så** kan endast den valda återförsäljaren se rådet
+- **När** jag väljer motor och skickar
+- **Så** går rådet automatiskt till motorns återförsäljare
 
 ### US-1.3 – Se inkommande råd (Must)
 
@@ -26,14 +26,14 @@ Som återförsäljarchef vill jag se nya råd till min återförsäljare så att
 
 - **Givet** att ett råd har skickats till min återförsäljare
 - **När** jag öppnar sidan Inkommande råd
-- **Så** visas rådet med prioritet och status
+- **Så** visas rådet med prioritet, förfallodatum och status
 
 ### US-1.4 – Tilldela tekniker (Must)
 
 Som återförsäljarchef vill jag tilldela ett råd till en tekniker så att ansvaret blir tydligt.
 
 - **Givet** att rådet tillhör min återförsäljare
-- **När** jag väljer en tekniker och bekräftar
+- **När** jag väljer eller byter tekniker och bekräftar
 - **Så** får rådet status Tilldelat och teknikern ser det
 
 ## Epic 2 – Utföra och rapportera arbetet
@@ -46,21 +46,21 @@ Som tekniker vill jag se mina tilldelade uppdrag så att jag vet vad jag ska gö
 - **När** jag öppnar Mina uppdrag
 - **Så** visas rådet i min lista
 
-### US-2.2 – Starta uppdrag (Should)
+### US-2.2 – Se återförsäljarens öppna råd (Should)
 
-Som tekniker vill jag markera ett uppdrag som påbörjat så att chefen ser att arbetet har startat.
+Som tekniker vill jag se min återförsäljares öppna råd så att jag känner till pågående arbete.
 
-- **Givet** att rådet är tilldelat till mig
-- **När** jag väljer Starta arbete
-- **Så** ändras status till Påbörjat
+- **Givet** att jag tillhör en återförsäljare
+- **När** jag öppnar listan med öppna råd
+- **Så** ser jag återförsäljarens öppna råd men kan bara rapportera på mina egna
 
 ### US-2.3 – Lämna återkoppling (Must)
 
 Som tekniker vill jag rapportera vad jag kontrollerade och hittade så att analytikern kan bedöma rådet.
 
 - **Givet** att jag har utfört kontrollen
-- **När** jag fyller i resultatet och slutför
-- **Så** sparas återkopplingen och blir synlig för analytikern
+- **När** jag väljer utfall, beskriver vad som gjordes och anger tidsåtgång
+- **Så** sparas återkopplingen, status blir Rapporterat och den blir synlig för analytikern
 
 ### US-2.4 – Rapportera att inget fel hittades (Must)
 
@@ -80,13 +80,13 @@ Som analytiker vill jag se teknikerns återkoppling så att jag vet vad som hän
 - **När** jag öppnar servicerådet
 - **Så** visas resultat, kommentar och tidpunkt
 
-### US-3.2 – Markera återkoppling som granskad (Should)
+### US-3.2 – Avsluta granskat råd (Must)
 
-Som analytiker vill jag markera återkoppling som granskad så att teamet vet att den har lästs.
+Som analytiker vill jag avsluta ett rapporterat råd efter granskning så att flödet blir färdigt.
 
 - **Givet** att ett slutfört råd har återkoppling
-- **När** jag väljer Markera som granskad
-- **Så** sparas statusen Granskad
+- **När** jag väljer Avsluta råd
+- **Så** ändras status till Avslutat
 
 ### US-3.3 – Filtrera råd (Should)
 
@@ -96,11 +96,11 @@ Som användare vill jag filtrera råd på status och prioritet så att jag snabb
 - **När** jag väljer status eller prioritet
 - **Så** visas endast råd som passar filtret
 
-### US-3.4 – Se försenade råd (Could)
+### US-3.4 – Se försenade råd (Must)
 
-Som återförsäljarchef vill jag se vilka råd som väntat länge så att jag kan följa upp dem.
+Som analytiker eller återförsäljarchef vill jag se försenade råd så att jag kan följa upp dem.
 
-- **Givet** att ett råd inte har slutförts inom den överenskomna tiden
+- **Givet** att förfallodatumet har passerat och rådet saknar utfall
 - **När** jag öppnar översikten
 - **Så** markeras rådet som försenat
 
@@ -135,4 +135,5 @@ Som anonym användare vill jag läsa eller skapa serviceråd.
 - Koppla systemet till riktiga motorer eller sensorer.
 - Använda riktiga kunder eller serienummer.
 - Låta AI skapa diagnoser automatiskt.
+- Skicka mejl, notiser eller automatiska påminnelser.
 

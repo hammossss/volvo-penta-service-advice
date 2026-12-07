@@ -1,10 +1,11 @@
 # Skapa serviceråd
 
-- **Motor-id:** DEMO-1001
-- **Rubrik:** Kontrollera kylvätska
+- **Motor (serienummer):** DEMO-1001
+- **Typ:** Kontroll
 - **Beskrivning:** Motordata visar en möjlig låg nivå.
 - **Prioritet:** Hög
-- **Återförsäljare:** Demo Marinservice
+- **Förfallodatum:** 2026-12-10
+- **Återförsäljare:** Demo Marinservice (väljs automatiskt via motorn)
 
 [Skicka rådet](analytiker.md) · [Avbryt](analytiker.md)
 

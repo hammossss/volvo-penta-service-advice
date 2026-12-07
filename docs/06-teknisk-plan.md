@@ -22,8 +22,9 @@ flowchart LR
 
 ```mermaid
 erDiagram
+    DEALER ||--o{ ENGINE : ansvarar_for
     DEALER ||--o{ USER : har
-    DEALER ||--o{ SERVICE_ADVICE : tar_emot
+    ENGINE ||--o{ SERVICE_ADVICE : far
     USER ||--o{ SERVICE_ADVICE : skapar
     USER ||--o{ SERVICE_ADVICE : tilldelas
     SERVICE_ADVICE ||--o| FEEDBACK : far
@@ -31,6 +32,11 @@ erDiagram
     DEALER {
       int Id
       string Name
+    }
+    ENGINE {
+      int Id
+      string SerialNumber
+      int DealerId
     }
     USER {
       int Id
@@ -42,22 +48,21 @@ erDiagram
     }
     SERVICE_ADVICE {
       int Id
-      string EngineDemoId
-      string Title
+      int EngineId
+      string AdviceType
       string Description
       string Priority
       string Status
-      int DealerId
       int AssignedTechnicianId
+      datetime DueDate
       datetime CreatedAt
     }
     FEEDBACK {
       int Id
       int ServiceAdviceId
-      string Checked
-      string Finding
+      string Outcome
       string ActionTaken
-      bool AdviceWasCorrect
+      int WorkMinutes
       datetime CompletedAt
     }
 ```
@@ -71,9 +76,9 @@ erDiagram
 | GET | `/api/service-advices/{id}` | Visa ett råd | Behörig användare |
 | POST | `/api/service-advices` | Skapa råd | Analytiker |
 | PUT | `/api/service-advices/{id}/assign` | Tilldela tekniker | Återförsäljarchef |
-| PUT | `/api/service-advices/{id}/start` | Starta uppdrag | Tilldelad tekniker |
+| PUT | `/api/service-advices/{id}/return` | Skicka tillbaka felriktat råd med kommentar | Återförsäljarchef |
 | POST | `/api/service-advices/{id}/feedback` | Lämna återkoppling | Tilldelad tekniker |
-| PUT | `/api/service-advices/{id}/review` | Markera granskad | Analytiker |
+| PUT | `/api/service-advices/{id}/close` | Avsluta rapporterat råd | Analytiker |
 | GET | `/api/dealers/{id}/technicians` | Lista tekniker hos rätt återförsäljare | Återförsäljarchef |
 
 ## Behörighetsmatris
@@ -81,29 +86,29 @@ erDiagram
 | Funktion/data | Analytiker | Återförsäljarchef | Tekniker |
 |---|---|---|---|
 | Skapa serviceråd | Ja | Nej | Nej |
-| Se råd | Alla råd som analytikern arbetar med | Endast egna återförsäljarens råd | Endast egna tilldelade råd |
+| Se råd | Alla råd | Endast egna återförsäljarens råd | Egna tilldelade råd och återförsäljarens öppna råd |
+| Ändra råd | Ja | Nej | Nej |
 | Tilldela tekniker | Nej | Ja, inom egen återförsäljare | Nej |
-| Ändra arbetsstatus | Nej | Nej | Ja, endast eget uppdrag |
 | Lämna återkoppling | Nej | Nej | Ja, endast eget uppdrag |
 | Läsa återkoppling | Ja | Ja, för egen återförsäljare | Ja, för eget uppdrag |
-| Markera granskad | Ja | Nej | Nej |
+| Avsluta råd | Ja | Nej | Nej |
 
 ## Dataavgränsning
 
 - Återförsäljarens användare filtreras alltid på sitt `DealerId` i backend.
-- Teknikern filtreras dessutom på `AssignedTechnicianId`.
+- Teknikern får läsa öppna råd hos sin återförsäljare men får bara rapportera på råd där `AssignedTechnicianId` är användarens id.
 - Ett id i webbadressen räcker aldrig som behörighet.
 - Obehörig åtkomst ger 401, 403 eller 404 utan att känslig data visas.
 - Endast påhittad testdata används.
 
 ## Två mätvärden
 
-1. **Andel serviceråd med återkoppling inom 48 timmar.** Målet är minst 80 procent i testscenariot.
-2. **Median tid från skickat råd till slutförd återkoppling.** Målet är under 48 timmar i testscenariot.
+1. **Svarsfrekvens:** andel serviceråd som får ett rapporterat utfall. Nuläget är ungefär en tredjedel och målet är minst 90 procent i testscenariot.
+2. **Träffsäkerhet per rådtyp:** andel råd med utfallet Fel bekräftat, uppdelat på Kontroll, Byte och Justering.
 
 ## Enkel testplan för Del B
 
-- Enhetstesta validering, statusbyten och behörighetsregler.
+- Enhetstesta validering, statusflödet Skickat → Tilldelat → Rapporterat → Avslutat, förseningsregeln och behörighetsregler.
 - Integrationstesta inloggning, de viktigaste endpointsen och alla tre missbruksberättelser.
 - Testa huvudflödet med en analytiker, en chef och två tekniker hos två olika återförsäljare.
 

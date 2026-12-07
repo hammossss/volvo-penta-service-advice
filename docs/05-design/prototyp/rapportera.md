@@ -1,9 +1,8 @@
 # Rapportera resultat
 
-- **Kontrollerat:** Kylvätskenivå och slangar
-- **Resultat:** Låg kylvätskenivå hittades
-- **Åtgärd:** Kylvätska fylldes på
-- **Stämde servicerådet?** Ja
+- **Utfall:** Fel bekräftat
+- **Vad gjordes:** Kylvätskenivå och slangar kontrollerades. Kylvätska fylldes på.
+- **Tidsåtgång:** 30 minuter
 
 [Slutför och skicka återkoppling](tekniker-klar.md) · [Avbryt](tekniker.md)
 

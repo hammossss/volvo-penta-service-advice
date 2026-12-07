@@ -23,8 +23,8 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 |--------------------------------------------------|
 | Filter: [Status v] [Prioritet v]                  |
 | SA-101  Kylvätska   Hög   Tilldelat               |
-| SA-102  Oljetryck   Medel Slutfört                |
-| SA-103  Temperatur Låg   Nytt                     |
+| SA-102  Oljetryck   Medel Rapporterat             |
+| SA-103  Temperatur Låg   Skickat                  |
 +--------------------------------------------------+
 ```
 
@@ -33,12 +33,13 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 ```text
 +--------------------------------------------------+
 | Nytt serviceråd                                  |
-| Motor-id*       [____________]                    |
-| Rubrik*         [________________________]        |
+| Motor*          [Serienummer v]                   |
+| Typ*            [Kontroll v]                      |
 | Beskrivning*    [________________________]        |
 |                 [________________________]        |
 | Prioritet*      [Medel v]                         |
-| Återförsäljare* [Välj v]                          |
+| Förfallodatum*  [ÅÅÅÅ-MM-DD]                      |
+| Återförsäljare  Demo Marinservice (automatisk)    |
 |             [Avbryt] [Skicka råd]                 |
 +--------------------------------------------------+
 ```
@@ -49,8 +50,8 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 +--------------------------------------------------+
 | Inkommande råd                                   |
 |--------------------------------------------------|
-| SA-101  Kylvätska  Hög  Nytt                     |
-| Tilldela tekniker: [Amir v] [Tilldela]            |
+| SA-101  Kylvätska  Hög  Skickat                  |
+| [Skicka tillbaka] [Amir v] [Tilldela]             |
 |--------------------------------------------------|
 | SA-103  Temperatur Låg  Tilldelat till Sara      |
 +--------------------------------------------------+
@@ -62,12 +63,11 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 +--------------------------------------------------+
 | SA-101 – Kontrollera kylvätska                    |
 | Motor: DEMO-1001   Prioritet: Hög                |
-| [ Starta arbete ]                                 |
 |--------------------------------------------------|
-| Vad kontrollerades? [________________________]    |
-| Vad hittades?       [________________________]    |
-| Resultat: [Fel hittat v]                          |
-|                         [Slutför och skicka]       |
+| Utfall: [Fel bekräftat v]                         |
+| Vad gjordes? [_______________________________]    |
+| Tidsåtgång: [____] minuter                        |
+|                         [Skicka rapport]           |
 +--------------------------------------------------+
 ```
 
@@ -77,16 +77,16 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 +--------------------------------------------------+
 | SA-101 – Återkoppling                             |
 | Tekniker: Amir                                    |
-| Kontrollerat: Kylvätskenivå och slangar           |
-| Resultat: Låg nivå hittades                       |
-| Kommentar: Vätska fylldes på                      |
-| [Behöver mer information] [Markera granskad]       |
+| Utfall: Fel bekräftat                             |
+| Vad gjordes: Kontroll och påfyllning              |
+| Tidsåtgång: 30 minuter                            |
+| [Behöver mer information] [Avsluta råd]            |
 +--------------------------------------------------+
 ```
 
 ## Huvudflöden
 
-- **Analytiker:** Logga in → översikt → skapa råd → skicka → öppna slutfört råd → granska.
-- **Återförsäljarchef:** Logga in → inkommande råd → tilldela tekniker.
-- **Tekniker:** Logga in → mina uppdrag → starta → lämna återkoppling → slutför.
+- **Analytiker:** Logga in → översikt → skapa råd → skicka → öppna rapporterat råd → avsluta.
+- **Återförsäljarchef:** Logga in → inkommande råd → tilldela eller skicka tillbaka.
+- **Tekniker:** Logga in → mina uppdrag → lämna återkoppling → skicka rapport.
 

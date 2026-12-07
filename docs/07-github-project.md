@@ -31,17 +31,17 @@ GitHub reserverar fältnamnet `Type` i den här typen av användarägt Project. 
 | Issue | Epic | Priority | Size | Role | Iteration | Etiketter |
 |---|---|---|---|---|---|---|
 | US-1.1 Skapa serviceråd | Epic 1 | Must | M | Analytiker | Del B – v50 | story, backend, frontend |
-| US-1.2 Skicka till rätt återförsäljare | Epic 1 | Must | S | Analytiker | Del B – v50 | story, backend |
+| US-1.2 Skicka automatiskt till rätt återförsäljare | Epic 1 | Must | S | Analytiker | Del B – v50 | story, backend |
 | US-1.3 Se inkommande råd | Epic 1 | Must | M | Återförsäljarchef | Del B – v50 | story, frontend, backend |
 | US-1.4 Tilldela tekniker | Epic 1 | Must | M | Återförsäljarchef | Del B – v50 | story, frontend, backend |
 | US-2.1 Se egna uppdrag | Epic 2 | Must | M | Tekniker | Del B – v50 | story, frontend, backend |
-| US-2.2 Starta uppdrag | Epic 2 | Should | S | Tekniker | Del B – v50 | story, backend |
+| US-2.2 Se återförsäljarens öppna råd | Epic 2 | Should | S | Tekniker | Del B – v50 | story, frontend, backend |
 | US-2.3 Lämna återkoppling | Epic 2 | Must | M | Tekniker | Del B – v50 | story, frontend, backend |
 | US-2.4 Inget fel hittades | Epic 2 | Must | S | Tekniker | Del B – v50 | story, backend |
 | US-3.1 Se återkoppling | Epic 3 | Must | M | Analytiker | Del B – v50 | story, frontend, backend |
-| US-3.2 Markera granskad | Epic 3 | Should | S | Analytiker | Del B – v50 | story, backend |
+| US-3.2 Avsluta granskat råd | Epic 3 | Must | S | Analytiker | Del B – v50 | story, backend |
 | US-3.3 Filtrera råd | Epic 3 | Should | M | Alla | Del B – v50 | story, frontend |
-| US-3.4 Se försenade råd | Epic 3 | Could | S | Återförsäljarchef | Del B – v50 | story, frontend |
+| US-3.4 Se försenade råd | Epic 3 | Must | S | Alla | Del B – v50 | story, frontend, backend |
 | MB-1 Blockera annan återförsäljare | Epic 1 | Must | M | Alla | Del B – v50 | security, backend |
 | MB-2 Blockera annan teknikers uppdrag | Epic 2 | Must | M | Tekniker | Del B – v50 | security, backend |
 | MB-3 Blockera anonym användare | Epic 1 | Must | S | Alla | Del B – v50 | security, backend |
