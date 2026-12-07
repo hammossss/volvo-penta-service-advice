@@ -1,0 +1,31 @@
+# Del B – kravchecklista
+
+## Byggt och verifierat lokalt
+
+- [x] Alla Must-flöden: skapa, tilldela, tilldela om, skicka tillbaka, rapportera och avsluta.
+- [x] .NET 10 Web API med controllers, tjänstelager, DTO:er, validering och central felhantering.
+- [x] EF Core, SQLite, migration och fake testdata.
+- [x] React-vyer för alla tre roller med laddnings- och feltillstånd.
+- [x] Hashade lösenord, JWT och tre roller.
+- [x] Databehörighet per återförsäljare med 401, 403 och 404.
+- [x] 15 enhetstester.
+- [x] 8 integrationstester med `WebApplicationFactory`.
+- [x] Missbruksfall testas: anonym åtkomst, annan återförsäljares data och annan teknikers råd.
+- [x] GitHub Actions-fil som bygger och testar backend och frontend på pull requests.
+- [x] Kontroll utförd: inga kända sårbara NuGet-paket.
+- [x] Kontroll utförd: inga riktiga hemligheter i repot.
+- [x] README med testkonton och lokala startinstruktioner.
+- [x] Docker- och Render-konfiguration för driftsättning.
+
+## Kräver GitHub/publicering
+
+- [ ] Pusha branchen efter godkännande.
+- [ ] Skapa pull request som stänger rätt issue och kontrollera att CI är grön.
+- [ ] Uppdatera GitHub Project-status och ta en ny skärmbild.
+- [ ] Driftsätt appen offentligt och lägg länken i README.
+- [ ] Testa den publika appen med alla tre roller.
+- [ ] Slå samman färdiga pull requests och skapa taggen `v1.0`.
+- [ ] Spela in demo, högst 5 minuter.
+- [ ] Lämna repo-, Project-, app- och prototyplänkarna i Learnpoint och DOJO.
+
+Inget i avsnittet ovan ska göras på GitHub utan ägarens uttryckliga godkännande.
