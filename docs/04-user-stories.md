@@ -10,7 +10,7 @@ Som analytiker vill jag skapa ett serviceråd så att återförsäljaren vet vad
 
 - **Givet** att jag är inloggad som analytiker
 - **När** jag fyller i alla obligatoriska uppgifter och sparar
-- **Så** skapas rådet med motor, typ, prioritet, förfallodatum och beskrivning samt får status Skickat
+- **Så** skapas rådet med motor, typ, prioritet och beskrivning, systemet räknar förfallodatum och rådet får status Skickat
 
 ### US-1.2 – Skicka till rätt återförsäljare (Must)
 
@@ -35,6 +35,22 @@ Som återförsäljarchef vill jag tilldela ett råd till en tekniker så att ans
 - **Givet** att rådet tillhör min återförsäljare
 - **När** jag väljer eller byter tekniker och bekräftar
 - **Så** får rådet status Tilldelat och teknikern ser det
+
+### US-1.5 – Skicka tillbaka felriktat råd (Must)
+
+Som återförsäljarchef vill jag skicka tillbaka ett felriktat råd med en kommentar så att analytikern kan rätta det.
+
+- **Givet** att rådet tillhör min återförsäljare och inte är rapporterat eller avslutat
+- **När** jag skriver en kommentar och väljer Skicka tillbaka
+- **Så** tas eventuell tilldelning bort, rådet får status Skickat och kommentaren visas för analytikern
+
+### US-1.6 – Återkalla otilldelat råd (Must)
+
+Som analytiker vill jag återkalla ett råd som ännu inte är tilldelat så att ett felaktigt råd inte utförs.
+
+- **Givet** att rådet har status Skickat och saknar tilldelad tekniker
+- **När** jag väljer Återkalla råd
+- **Så** får rådet status Återkallat och kan inte längre tilldelas
 
 ## Epic 2 – Utföra och rapportera arbetet
 
@@ -103,6 +119,8 @@ Som analytiker eller återförsäljarchef vill jag se försenade råd så att ja
 - **Givet** att förfallodatumet har passerat och rådet saknar utfall
 - **När** jag öppnar översikten
 - **Så** markeras rådet som försenat
+
+Spårning: [UC-5](03-use-cases.md#uc-5-följa-upp-försenade-råd) och [GitHub issue #15](https://github.com/hammossss/volvo-penta-service-advice/issues/15).
 
 ## Missbruksberättelser
 

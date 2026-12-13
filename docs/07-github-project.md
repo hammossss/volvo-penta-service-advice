@@ -34,6 +34,8 @@ GitHub reserverar fältnamnet `Type` i den här typen av användarägt Project. 
 | US-1.2 Skicka automatiskt till rätt återförsäljare | Epic 1 | Must | S | Analytiker | Del B – v50 | story, backend |
 | US-1.3 Se inkommande råd | Epic 1 | Must | M | Återförsäljarchef | Del B – v50 | story, frontend, backend |
 | US-1.4 Tilldela tekniker | Epic 1 | Must | M | Återförsäljarchef | Del B – v50 | story, frontend, backend |
+| US-1.5 Skicka tillbaka felriktat råd | Epic 1 | Must | S | Återförsäljarchef | Del B – v50 | story, frontend, backend |
+| US-1.6 Återkalla otilldelat råd | Epic 1 | Must | S | Analytiker | Del B – v50 | story, frontend, backend |
 | US-2.1 Se egna uppdrag | Epic 2 | Must | M | Tekniker | Del B – v50 | story, frontend, backend |
 | US-2.2 Se återförsäljarens öppna råd | Epic 2 | Should | S | Tekniker | Del B – v50 | story, frontend, backend |
 | US-2.3 Lämna återkoppling | Epic 2 | Must | M | Tekniker | Del B – v50 | story, frontend, backend |

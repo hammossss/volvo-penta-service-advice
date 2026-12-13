@@ -1,0 +1,36 @@
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore backend
+        run: dotnet restore VolvoPentaServiceAdvice.slnx
+      - name: Build backend
+        run: dotnet build VolvoPentaServiceAdvice.slnx --no-restore --configuration Release
+      - name: Run unit tests
+        run: dotnet test tests/ServiceAdvice.UnitTests/ServiceAdvice.UnitTests.csproj --no-build --configuration Release
+      - name: Run integration tests
+        run: dotnet test tests/ServiceAdvice.IntegrationTests/ServiceAdvice.IntegrationTests.csproj --no-build --configuration Release
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/service-advice-web/package-lock.json
+      - name: Build frontend
+        working-directory: src/service-advice-web
+        run: npm ci && npm run build
