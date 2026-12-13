@@ -14,7 +14,7 @@ public sealed class AdviceServiceTests
         await using var db = CreateDb();
         var service = new AdviceService(db);
         var result = await service.CreateAsync(new CreateAdviceRequest(1, "Kontroll", "Hög",
-            DateOnly.FromDateTime(DateTime.Today.AddDays(2)), "Kontrollera temperaturen i motordatan."), Analyst());
+            "Kontrollera temperaturen i motordatan."), Analyst());
 
         Assert.Equal(AdviceStatuses.Sent, result.Status);
         Assert.Equal("MOTOR-1", result.EngineSerialNumber);
@@ -26,18 +26,18 @@ public sealed class AdviceServiceTests
         await using var db = CreateDb();
         var service = new AdviceService(db);
         var exception = await Assert.ThrowsAsync<ApiException>(() => service.CreateAsync(
-            new CreateAdviceRequest(1, "Reparation", "Hög", DateOnly.FromDateTime(DateTime.Today.AddDays(2)), "En giltig lång beskrivning."), Analyst()));
+            new CreateAdviceRequest(1, "Reparation", "Hög", "En giltig lång beskrivning."), Analyst()));
         Assert.Equal(400, exception.StatusCode);
     }
 
     [Fact]
-    public async Task Create_RejectsPastDueDate()
+    public async Task Create_CalculatesDueDateFromPriority()
     {
         await using var db = CreateDb();
         var service = new AdviceService(db);
-        var exception = await Assert.ThrowsAsync<ApiException>(() => service.CreateAsync(
-            new CreateAdviceRequest(1, "Kontroll", "Hög", DateOnly.FromDateTime(DateTime.Today.AddDays(-1)), "En giltig lång beskrivning."), Analyst()));
-        Assert.Equal(400, exception.StatusCode);
+        var result = await service.CreateAsync(
+            new CreateAdviceRequest(1, "Kontroll", "Hög", "En giltig lång beskrivning."), Analyst());
+        Assert.Equal(DateOnly.FromDateTime(DateTime.Today.AddDays(3)), result.DueDate);
     }
 
     [Fact]
@@ -119,6 +119,35 @@ public sealed class AdviceServiceTests
     }
 
     [Fact]
+    public async Task Analyst_CanRecallUnassignedAdvice()
+    {
+        await using var db = CreateDb();
+        var result = await new AdviceService(db).RecallAsync(1, Analyst());
+        Assert.Equal(AdviceStatuses.Recalled, result.Status);
+    }
+
+    [Fact]
+    public async Task Analyst_CannotRecallAssignedAdvice()
+    {
+        await using var db = CreateDb();
+        var service = new AdviceService(db);
+        await service.AssignAsync(1, new AssignRequest(3), Manager());
+        var exception = await Assert.ThrowsAsync<ApiException>(() => service.RecallAsync(1, Analyst()));
+        Assert.Equal(400, exception.StatusCode);
+    }
+
+    [Fact]
+    public async Task Manager_CannotAssignRecalledAdvice()
+    {
+        await using var db = CreateDb();
+        var service = new AdviceService(db);
+        await service.RecallAsync(1, Analyst());
+        var exception = await Assert.ThrowsAsync<ApiException>(() =>
+            service.AssignAsync(1, new AssignRequest(3), Manager()));
+        Assert.Equal(400, exception.StatusCode);
+    }
+
+    [Fact]
     public async Task Statistics_CalculateResponseRateAndAccuracy()
     {
         await using var db = CreateDb();
@@ -137,8 +166,8 @@ public sealed class AdviceServiceTests
         var db = new AppDbContext(options);
         db.Dealers.AddRange(new Dealer { Id = 1, Name = "Dealer 1" }, new Dealer { Id = 2, Name = "Dealer 2" });
         db.Engines.AddRange(
-            new Engine { Id = 1, SerialNumber = "MOTOR-1", DealerId = 1 },
-            new Engine { Id = 2, SerialNumber = "MOTOR-2", DealerId = 2 });
+            new Engine { Id = 1, SerialNumber = "MOTOR-1", Segment = "Fritidsbåt", DealerId = 1 },
+            new Engine { Id = 2, SerialNumber = "MOTOR-2", Segment = "Yrkesbåt", DealerId = 2 });
         db.Users.AddRange(
             new AppUser { Id = 1, Name = "Analytiker", Email = "a@test.se", PasswordHash = "hash", Role = Roles.Analyst },
             new AppUser { Id = 2, Name = "Chef", Email = "c@test.se", PasswordHash = "hash", Role = Roles.DealerManager, DealerId = 1 },

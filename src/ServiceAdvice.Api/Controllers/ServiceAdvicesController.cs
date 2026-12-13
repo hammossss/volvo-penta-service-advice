@@ -15,6 +15,10 @@ public sealed class ServiceAdvicesController(AdviceService service) : Controller
     public async Task<ActionResult<IReadOnlyList<AdviceResponse>>> GetAll() =>
         Ok(await service.GetAllAsync(UserContext.Get(User)));
 
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<AdviceResponse>> GetOne(int id) =>
+        Ok(await service.GetOneAsync(id, UserContext.Get(User)));
+
     [Authorize(Roles = Roles.Analyst)]
     [HttpPost]
     public async Task<ActionResult<AdviceResponse>> Create(CreateAdviceRequest request)
@@ -42,4 +46,9 @@ public sealed class ServiceAdvicesController(AdviceService service) : Controller
     [HttpPut("{id:int}/close")]
     public async Task<ActionResult<AdviceResponse>> Close(int id) =>
         Ok(await service.CloseAsync(id, UserContext.Get(User)));
+
+    [Authorize(Roles = Roles.Analyst)]
+    [HttpPut("{id:int}/recall")]
+    public async Task<ActionResult<AdviceResponse>> Recall(int id) =>
+        Ok(await service.RecallAsync(id, UserContext.Get(User)));
 }

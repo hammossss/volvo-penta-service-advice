@@ -13,7 +13,7 @@ public sealed class ReferenceService(AppDbContext db)
         if (user.Role != Roles.Analyst)
             query = query.Where(x => x.DealerId == user.DealerId);
         return await query.OrderBy(x => x.SerialNumber)
-            .Select(x => new EngineResponse(x.Id, x.SerialNumber, x.DealerId, x.Dealer!.Name)).ToListAsync();
+            .Select(x => new EngineResponse(x.Id, x.SerialNumber, x.Segment, x.DealerId, x.Dealer!.Name)).ToListAsync();
     }
 
     public async Task<IReadOnlyList<TechnicianResponse>> GetTechniciansAsync(CurrentUser user)

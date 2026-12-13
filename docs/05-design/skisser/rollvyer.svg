@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" fill="#f7f3e8"/>
+  <g fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="35" width="350" height="445" rx="8"/>
+    <rect x="425" y="35" width="350" height="445" rx="8"/>
+    <rect x="820" y="35" width="350" height="445" rx="8"/>
+    <path d="M50 95h310M445 95h310M840 95h310"/>
+    <rect x="52" y="116" width="135" height="38" rx="5"/><rect x="202" y="116" width="135" height="38" rx="5"/>
+    <rect x="447" y="116" width="135" height="38" rx="5"/><rect x="597" y="116" width="135" height="38" rx="5"/>
+    <rect x="52" y="180" width="306" height="68" rx="5"/><rect x="52" y="270" width="306" height="92" rx="5"/>
+    <path d="M65 293h90M65 316h250M65 338h175"/>
+    <rect x="447" y="180" width="306" height="115" rx="5"/><path d="M462 210h110M462 235h250M462 260h180"/>
+    <rect x="447" y="320" width="306" height="85" rx="5"/><path d="M462 348h120M462 375h245"/>
+    <rect x="842" y="120" width="306" height="120" rx="5"/><path d="M857 150h150M857 178h250M857 207h95"/>
+    <rect x="842" y="280" width="306" height="145" rx="5"/><path d="M857 311h190M857 340h250M857 369h220M857 398h165"/>
+  </g>
+  <g font-family="Segoe Print, Comic Sans MS, cursive" fill="#17212b">
+    <text x="52" y="75" font-size="24">Analytiker – översikt</text>
+    <text x="445" y="75" font-size="24">Chef – inkommande</text>
+    <text x="840" y="75" font-size="24">Tekniker – listor</text>
+    <text x="68" y="142" font-size="16">Statusfilter</text><text x="218" y="142" font-size="16">Prioritet</text>
+    <text x="65" y="208" font-size="18">Normalt råd</text><text x="65" y="231" font-size="14">Skickat · återkalla</text>
+    <text x="65" y="286" font-size="18" fill="#b42318">! FÖRSENAT RÅD</text>
+    <text x="463" y="142" font-size="16">Statusfilter</text><text x="613" y="142" font-size="16">Prioritet</text>
+    <text x="462" y="202" font-size="18">Skicka tillbaka / tilldela</text>
+    <text x="462" y="342" font-size="18" fill="#b42318">! Försenat</text>
+    <text x="857" y="148" font-size="18">Mina tilldelade råd</text>
+    <text x="857" y="308" font-size="18">Återförsäljarens öppna</text>
+    <text x="857" y="448" font-size="14">Läsa alla · rapportera bara egna</text>
+  </g>
+</svg>

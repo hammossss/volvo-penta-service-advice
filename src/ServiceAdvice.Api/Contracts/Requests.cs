@@ -10,7 +10,6 @@ public sealed record CreateAdviceRequest(
     [Range(1, int.MaxValue)] int EngineId,
     [Required] string AdviceType,
     [Required] string Priority,
-    [Required] DateOnly DueDate,
     [Required, MinLength(10), MaxLength(1000)] string Description);
 
 public sealed record AssignRequest([Range(1, int.MaxValue)] int TechnicianId);

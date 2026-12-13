@@ -78,6 +78,10 @@ namespace ServiceAdvice.Api.Data.Migrations
                     b.Property<int>("DealerId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Segment")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("SerialNumber")
                         .IsRequired()
                         .HasColumnType("TEXT");

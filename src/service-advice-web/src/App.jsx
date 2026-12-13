@@ -59,6 +59,8 @@ function Dashboard({ user, onLogout }) {
   const [engines, setEngines] = useState([])
   const [technicians, setTechnicians] = useState([])
   const [stats, setStats] = useState(null)
+  const [statusFilter, setStatusFilter] = useState('Alla')
+  const [priorityFilter, setPriorityFilter] = useState('Alla')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -89,8 +91,12 @@ function Dashboard({ user, onLogout }) {
         {user.role === 'Analytiker' && <AnalystSummary stats={stats} />}
         {user.role === 'Analytiker' && <CreateAdvice engines={engines} onSaved={load} />}
         <section><h2>Serviceärenden <span className="count">{advices.length}</span></h2>
-          {advices.length === 0 ? <div className="empty">Det finns inga råd att visa.</div> :
-            <div className="advice-grid">{advices.map(advice => <AdviceCard key={advice.id} advice={advice} user={user} technicians={technicians} onSaved={load} />)}</div>}
+          <div className="filters">
+            <label>Status<select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}><option>Alla</option><option>Skickat</option><option>Tilldelat</option><option>Rapporterat</option><option>Avslutat</option><option>Återkallat</option></select></label>
+            <label>Prioritet<select value={priorityFilter} onChange={e => setPriorityFilter(e.target.value)}><option>Alla</option><option>Hög</option><option>Medel</option><option>Låg</option></select></label>
+          </div>
+          {advices.filter(x => (statusFilter === 'Alla' || x.status === statusFilter) && (priorityFilter === 'Alla' || x.priority === priorityFilter)).length === 0 ? <div className="empty">Det finns inga råd som matchar filtret.</div> :
+            <div className="advice-grid">{advices.filter(x => (statusFilter === 'Alla' || x.status === statusFilter) && (priorityFilter === 'Alla' || x.priority === priorityFilter)).map(advice => <AdviceCard key={advice.id} advice={advice} user={user} technicians={technicians} onSaved={load} />)}</div>}
         </section>
       </>}
     </main>
@@ -110,7 +116,7 @@ function AnalystSummary({ stats }) {
 function Summary({ label, value }) { return <article className="summary"><span>{label}</span><strong>{value}</strong></article> }
 
 function CreateAdvice({ engines, onSaved }) {
-  const initial = { engineId: engines[0]?.id || '', adviceType: 'Kontroll', priority: 'Medel', dueDate: '', description: '' }
+  const initial = { engineId: engines[0]?.id || '', adviceType: 'Kontroll', priority: 'Medel', description: '' }
   const [form, setForm] = useState(initial)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -127,10 +133,10 @@ function CreateAdvice({ engines, onSaved }) {
   return <details className="create-panel"><summary>+ Skapa nytt råd</summary>
     {error && <ErrorMessage text={error} />}
     <form className="form-grid" onSubmit={submit}>
-      <label>Motor<select name="engineId" value={form.engineId} onChange={field} required>{engines.map(x => <option value={x.id} key={x.id}>{x.serialNumber} – {x.dealerName}</option>)}</select></label>
+      <label>Motor<select name="engineId" value={form.engineId} onChange={field} required>{engines.map(x => <option value={x.id} key={x.id}>{x.serialNumber} – {x.segment} – {x.dealerName}</option>)}</select></label>
       <label>Typ<select name="adviceType" value={form.adviceType} onChange={field}><option>Kontroll</option><option>Byte</option><option>Justering</option></select></label>
       <label>Prioritet<select name="priority" value={form.priority} onChange={field}><option>Låg</option><option>Medel</option><option>Hög</option></select></label>
-      <label>Förfallodatum<input name="dueDate" type="date" value={form.dueDate} onChange={field} required /></label>
+      <p className="due-info">Förfallodatum sätts automatiskt: Hög 3 dagar, Medel 14 dagar, Låg 30 dagar.</p>
       <label className="wide">Beskrivning<textarea name="description" value={form.description} onChange={field} minLength="10" required /></label>
       <button disabled={saving}>{saving ? 'Sparar…' : 'Skicka råd'}</button>
     </form>
@@ -151,12 +157,13 @@ function AdviceCard({ advice, user, technicians, onSaved }) {
 
   return <article className={`advice-card ${advice.isOverdue ? 'overdue' : ''}`}>
     <div className="card-head"><div><span className={`priority p-${advice.priority.toLowerCase()}`}>{advice.priority}</span><h3>{advice.engineSerialNumber}</h3></div><span className="status">{advice.status}</span></div>
-    <dl><div><dt>Typ</dt><dd>{advice.adviceType}</dd></div><div><dt>Återförsäljare</dt><dd>{advice.dealerName}</dd></div><div><dt>Förfallodatum</dt><dd>{advice.dueDate} {advice.isOverdue && <b>Försenat</b>}</dd></div><div><dt>Tekniker</dt><dd>{advice.assignedTechnicianName || 'Inte tilldelad'}</dd></div></dl>
+    <dl><div><dt>Typ</dt><dd>{advice.adviceType}</dd></div><div><dt>Motorsegment</dt><dd>{advice.engineSegment}</dd></div><div><dt>Återförsäljare</dt><dd>{advice.dealerName}</dd></div><div><dt>Skapad av</dt><dd>{advice.createdByUserName}</dd></div><div><dt>Förfallodatum</dt><dd>{advice.dueDate} {advice.isOverdue && <b>Försenat</b>}</dd></div><div><dt>Tekniker</dt><dd>{advice.assignedTechnicianName || 'Inte tilldelad'}</dd></div></dl>
     <p>{advice.description}</p>
     {advice.returnComment && <p className="note"><b>Returnerat:</b> {advice.returnComment}</p>}
     {advice.feedback && <div className="feedback"><b>{advice.feedback.outcome}</b><span>{advice.feedback.actionTaken}</span><small>{advice.feedback.workMinutes} minuter</small></div>}
     {error && <ErrorMessage text={error} />}
     {user.role === 'Analytiker' && advice.status === 'Rapporterat' && <button onClick={() => act('close')}>Avsluta råd</button>}
+    {user.role === 'Analytiker' && advice.status === 'Skickat' && !advice.assignedTechnicianId && <button className="secondary" onClick={() => act('recall')}>Återkalla råd</button>}
     {user.role === 'Återförsäljarchef' && !['Rapporterat', 'Avslutat'].includes(advice.status) && <div className="actions">
       <select value={technicianId} onChange={e => setTechnicianId(e.target.value)}>{technicians.map(x => <option value={x.id} key={x.id}>{x.name}</option>)}</select>
       <button onClick={() => act('assign', 'PUT', { technicianId: Number(technicianId) })}>{advice.assignedTechnicianId ? 'Tilldela om' : 'Tilldela'}</button>

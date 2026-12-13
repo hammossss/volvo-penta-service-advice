@@ -2,6 +2,12 @@
 
 Wireframes visar struktur och flöde, inte färdig grafisk design.
 
+## Tidiga skisser
+
+De första lågdetaljerade skisserna visar översikten, återförsäljarens försenade råd och teknikerns två listor.
+
+![Tidiga skisser för tre roller](skisser/rollvyer.svg)
+
 ## Vy 1 – Logga in
 
 ```text
@@ -24,7 +30,7 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 | Filter: [Status v] [Prioritet v]                  |
 | SA-101  Kylvätska   Hög   Tilldelat               |
 | SA-102  Oljetryck   Medel Rapporterat             |
-| SA-103  Temperatur Låg   Skickat                  |
+| ! SA-103 Temperatur Hög  FÖRSENAT  [Återkalla]    |
 +--------------------------------------------------+
 ```
 
@@ -38,7 +44,7 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 | Beskrivning*    [________________________]        |
 |                 [________________________]        |
 | Prioritet*      [Medel v]                         |
-| Förfallodatum*  [ÅÅÅÅ-MM-DD]                      |
+| Förfallodatum   3 dagar (räknas från Hög)         |
 | Återförsäljare  Demo Marinservice (automatisk)    |
 |             [Avbryt] [Skicka råd]                 |
 +--------------------------------------------------+
@@ -53,11 +59,27 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 | SA-101  Kylvätska  Hög  Skickat                  |
 | [Skicka tillbaka] [Amir v] [Tilldela]             |
 |--------------------------------------------------|
-| SA-103  Temperatur Låg  Tilldelat till Sara      |
+| Filter: [Status v] [Prioritet v]                  |
+| ! SA-103 Temperatur Hög FÖRSENAT, Sara           |
 +--------------------------------------------------+
 ```
 
-## Vy 5 – Teknikerns uppdrag och återkoppling
+## Vy 5 – Teknikerns lista med egna och öppna råd
+
+```text
++--------------------------------------------------+
+| Mina tilldelade råd                              |
+| SA-101 Kylvätska  Hög  [Öppna och rapportera]    |
+|--------------------------------------------------|
+| Återförsäljarens öppna råd                       |
+| SA-105 Filter     Medel  Inte tilldelat          |
+| SA-106 Tomgång    Låg    Tilldelat till Sara     |
+| (Jag kan läsa alla öppna men rapporterar bara    |
+|  på mitt eget tilldelade råd.)                   |
++--------------------------------------------------+
+```
+
+## Vy 6 – Teknikerns återkoppling
 
 ```text
 +--------------------------------------------------+
@@ -71,7 +93,7 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 +--------------------------------------------------+
 ```
 
-## Vy 6 – Analytikerns granskning
+## Vy 7 – Analytikerns granskning
 
 ```text
 +--------------------------------------------------+
@@ -80,7 +102,7 @@ Wireframes visar struktur och flöde, inte färdig grafisk design.
 | Utfall: Fel bekräftat                             |
 | Vad gjordes: Kontroll och påfyllning              |
 | Tidsåtgång: 30 minuter                            |
-| [Behöver mer information] [Avsluta råd]            |
+|                         [Avsluta råd]              |
 +--------------------------------------------------+
 ```
 

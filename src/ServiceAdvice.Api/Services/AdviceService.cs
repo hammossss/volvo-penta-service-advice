@@ -26,14 +26,17 @@ public sealed class AdviceService(AppDbContext db)
         return await query.OrderBy(x => x.DueDate).Select(x => Map(x)).ToListAsync();
     }
 
+    public async Task<AdviceResponse> GetOneAsync(int id, CurrentUser user)
+    {
+        var advice = (await GetAllAsync(user)).SingleOrDefault(x => x.Id == id);
+        return advice ?? throw new ApiException(StatusCodes.Status404NotFound, "Rådet finns inte.");
+    }
+
     public async Task<AdviceResponse> CreateAsync(CreateAdviceRequest request, CurrentUser user)
     {
         RequireRole(user, Roles.Analyst);
         ValidateChoice(request.AdviceType, AdviceTypes, "Ogiltig typ av råd.");
         ValidateChoice(request.Priority, Priorities, "Ogiltig prioritet.");
-        if (request.DueDate < DateOnly.FromDateTime(DateTime.Today))
-            throw new ApiException(StatusCodes.Status400BadRequest, "Förfallodatum får inte vara bakåt i tiden.");
-
         var engine = await db.Engines.FindAsync(request.EngineId)
             ?? throw new ApiException(StatusCodes.Status404NotFound, "Motorn finns inte.");
         var advice = new Domain.ServiceAdvice
@@ -41,7 +44,7 @@ public sealed class AdviceService(AppDbContext db)
             EngineId = engine.Id,
             AdviceType = request.AdviceType,
             Priority = request.Priority,
-            DueDate = request.DueDate,
+            DueDate = CalculateDueDate(request.Priority),
             Description = request.Description.Trim(),
             Status = AdviceStatuses.Sent,
             CreatedByUserId = user.Id
@@ -55,8 +58,8 @@ public sealed class AdviceService(AppDbContext db)
     {
         RequireRole(user, Roles.DealerManager);
         var advice = await GetForDealerAsync(id, user.DealerId);
-        if (advice.Status is AdviceStatuses.Reported or AdviceStatuses.Closed)
-            throw new ApiException(StatusCodes.Status400BadRequest, "Ett rapporterat eller avslutat råd kan inte tilldelas.");
+        if (advice.Status is AdviceStatuses.Reported or AdviceStatuses.Closed or AdviceStatuses.Recalled)
+            throw new ApiException(StatusCodes.Status400BadRequest, "Rådet kan inte tilldelas i detta läge.");
 
         var technician = await db.Users.SingleOrDefaultAsync(x => x.Id == request.TechnicianId);
         if (technician is null || technician.Role != Roles.Technician || technician.DealerId != user.DealerId)
@@ -73,7 +76,7 @@ public sealed class AdviceService(AppDbContext db)
     {
         RequireRole(user, Roles.DealerManager);
         var advice = await GetForDealerAsync(id, user.DealerId);
-        if (advice.Status is AdviceStatuses.Reported or AdviceStatuses.Closed)
+        if (advice.Status is AdviceStatuses.Reported or AdviceStatuses.Closed or AdviceStatuses.Recalled)
             throw new ApiException(StatusCodes.Status400BadRequest, "Rådet kan inte skickas tillbaka i detta läge.");
 
         advice.AssignedTechnicianId = null;
@@ -120,6 +123,18 @@ public sealed class AdviceService(AppDbContext db)
         return await GetByIdAsync(id);
     }
 
+    public async Task<AdviceResponse> RecallAsync(int id, CurrentUser user)
+    {
+        RequireRole(user, Roles.Analyst);
+        var advice = await db.ServiceAdvices.SingleOrDefaultAsync(x => x.Id == id)
+            ?? throw new ApiException(StatusCodes.Status404NotFound, "Rådet finns inte.");
+        if (advice.Status != AdviceStatuses.Sent || advice.AssignedTechnicianId is not null)
+            throw new ApiException(StatusCodes.Status400BadRequest, "Endast ett otilldelat råd kan återkallas.");
+        advice.Status = AdviceStatuses.Recalled;
+        await db.SaveChangesAsync();
+        return await GetByIdAsync(id);
+    }
+
     public async Task<StatsResponse> GetStatsAsync(CurrentUser user)
     {
         RequireRole(user, Roles.Analyst);
@@ -140,6 +155,7 @@ public sealed class AdviceService(AppDbContext db)
         .AsNoTracking()
         .Include(x => x.Engine!).ThenInclude(x => x.Dealer)
         .Include(x => x.AssignedTechnician)
+        .Include(x => x.CreatedByUser)
         .Include(x => x.Feedback);
 
     private async Task<Domain.ServiceAdvice> GetForDealerAsync(int id, int? dealerId)
@@ -157,10 +173,12 @@ public sealed class AdviceService(AppDbContext db)
     }
 
     private static AdviceResponse Map(Domain.ServiceAdvice x) => new(
-        x.Id, x.EngineId, x.Engine!.SerialNumber, x.Engine.DealerId, x.Engine.Dealer!.Name,
+        x.Id, x.EngineId, x.Engine!.SerialNumber, x.Engine.Segment, x.Engine.DealerId, x.Engine.Dealer!.Name,
         x.AdviceType, x.Priority, x.DueDate, x.Description, x.Status,
+        x.CreatedByUserId, x.CreatedByUser!.Name,
         x.AssignedTechnicianId, x.AssignedTechnician?.Name, x.ReturnComment, x.CreatedAt,
-        x.DueDate < DateOnly.FromDateTime(DateTime.Today) && x.Status != AdviceStatuses.Closed,
+        x.DueDate < DateOnly.FromDateTime(DateTime.Today) &&
+            x.Status is AdviceStatuses.Sent or AdviceStatuses.Assigned,
         x.Feedback is null ? null : new FeedbackResponse(x.Feedback.Outcome, x.Feedback.ActionTaken,
             x.Feedback.WorkMinutes, x.Feedback.ReportedAt));
 
@@ -172,5 +190,17 @@ public sealed class AdviceService(AppDbContext db)
     private static void ValidateChoice(string value, string[] allowed, string message)
     {
         if (!allowed.Contains(value)) throw new ApiException(StatusCodes.Status400BadRequest, message);
+    }
+
+    private static DateOnly CalculateDueDate(string priority)
+    {
+        var days = priority switch
+        {
+            "Hög" => 3,
+            "Medel" => 14,
+            "Låg" => 30,
+            _ => throw new ApiException(StatusCodes.Status400BadRequest, "Ogiltig prioritet.")
+        };
+        return DateOnly.FromDateTime(DateTime.Today.AddDays(days));
     }
 }

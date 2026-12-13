@@ -16,9 +16,9 @@ public static class DbSeeder
         db.Dealers.AddRange(dealerOne, dealerTwo);
         await db.SaveChangesAsync();
 
-        var engineOne = new Engine { SerialNumber = "DEMO-1001", DealerId = dealerOne.Id };
-        var engineTwo = new Engine { SerialNumber = "DEMO-1002", DealerId = dealerOne.Id };
-        var engineThree = new Engine { SerialNumber = "DEMO-2001", DealerId = dealerTwo.Id };
+        var engineOne = new Engine { SerialNumber = "DEMO-1001", Segment = "Fritidsbåt", DealerId = dealerOne.Id };
+        var engineTwo = new Engine { SerialNumber = "DEMO-1002", Segment = "Yrkesbåt", DealerId = dealerOne.Id };
+        var engineThree = new Engine { SerialNumber = "DEMO-2001", Segment = "Fritidsbåt", DealerId = dealerTwo.Id };
         db.Engines.AddRange(engineOne, engineTwo, engineThree);
 
         const string testPassword = "Demo123!";

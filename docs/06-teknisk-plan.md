@@ -36,6 +36,7 @@ erDiagram
     ENGINE {
       int Id
       string SerialNumber
+      string Segment
       int DealerId
     }
     USER {
@@ -49,6 +50,7 @@ erDiagram
     SERVICE_ADVICE {
       int Id
       int EngineId
+      int CreatedByUserId
       string AdviceType
       string Description
       string Priority
@@ -74,12 +76,15 @@ erDiagram
 | POST | `/api/auth/login` | Logga in | Alla |
 | GET | `/api/service-advices` | Lista råd användaren får se | Inloggad |
 | GET | `/api/service-advices/{id}` | Visa ett råd | Behörig användare |
+| GET | `/api/reference/engines` | Lista motorer med serienummer, segment och återförsäljare | Inloggad, dataavgränsad |
+| GET | `/api/reference/technicians` | Lista tekniker hos rätt återförsäljare | Återförsäljarchef |
+| GET | `/api/stats` | Visa svarsfrekvens och träffsäkerhet per rådtyp | Analytiker |
 | POST | `/api/service-advices` | Skapa råd | Analytiker |
 | PUT | `/api/service-advices/{id}/assign` | Tilldela tekniker | Återförsäljarchef |
 | PUT | `/api/service-advices/{id}/return` | Skicka tillbaka felriktat råd med kommentar | Återförsäljarchef |
 | POST | `/api/service-advices/{id}/feedback` | Lämna återkoppling | Tilldelad tekniker |
 | PUT | `/api/service-advices/{id}/close` | Avsluta rapporterat råd | Analytiker |
-| GET | `/api/dealers/{id}/technicians` | Lista tekniker hos rätt återförsäljare | Återförsäljarchef |
+| PUT | `/api/service-advices/{id}/recall` | Återkalla ett otilldelat råd | Analytiker |
 
 ## Behörighetsmatris
 
@@ -89,6 +94,8 @@ erDiagram
 | Se råd | Alla råd | Endast egna återförsäljarens råd | Egna tilldelade råd och återförsäljarens öppna råd |
 | Ändra råd | Ja | Nej | Nej |
 | Tilldela tekniker | Nej | Ja, inom egen återförsäljare | Nej |
+| Skicka tillbaka råd | Nej | Ja, inom egen återförsäljare och med kommentar | Nej |
+| Återkalla råd | Ja, endast otilldelat råd | Nej | Nej |
 | Lämna återkoppling | Nej | Nej | Ja, endast eget uppdrag |
 | Läsa återkoppling | Ja | Ja, för egen återförsäljare | Ja, för eget uppdrag |
 | Avsluta råd | Ja | Nej | Nej |

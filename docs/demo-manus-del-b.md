@@ -37,6 +37,6 @@ Visa ett enda tydligt fall: en tekniker försöker rapportera ett råd som är t
 
 ## 4:35–4:55 – teknik
 
-"Lösningen använder React, .NET 10 Web API, EF Core och SQLite. Lösenorden är hashade, inloggningen använder JWT och projektet har 15 enhetstester, 8 integrationstester och GitHub Actions."
+"Lösningen använder React, .NET 10 Web API, EF Core och SQLite. Lösenorden är hashade, inloggningen använder JWT och projektet har 18 enhetstester, 9 integrationstester och GitHub Actions."
 
 Avsluta videon före fem minuter.

@@ -34,8 +34,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         var passwords = scope.ServiceProvider.GetRequiredService<PasswordService>();
         db.Dealers.AddRange(new Dealer { Id = 1, Name = "Dealer 1" }, new Dealer { Id = 2, Name = "Dealer 2" });
         db.Engines.AddRange(
-            new Engine { Id = 1, SerialNumber = "MOTOR-1", DealerId = 1 },
-            new Engine { Id = 2, SerialNumber = "MOTOR-2", DealerId = 2 });
+            new Engine { Id = 1, SerialNumber = "MOTOR-1", Segment = "Fritidsbåt", DealerId = 1 },
+            new Engine { Id = 2, SerialNumber = "MOTOR-2", Segment = "Yrkesbåt", DealerId = 2 });
         db.Users.AddRange(
             new AppUser { Id = 1, Name = "Anna", Email = "analytiker@test.se", PasswordHash = passwords.Hash("Demo123!"), Role = Roles.Analyst },
             new AppUser { Id = 2, Name = "Cecilia", Email = "chef@test.se", PasswordHash = passwords.Hash("Demo123!"), Role = Roles.DealerManager, DealerId = 1 },

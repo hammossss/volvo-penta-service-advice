@@ -45,10 +45,24 @@ public sealed class ApiTests : IClassFixture<ApiFactory>, IDisposable
     public async Task Analyst_CanCreateAdvice()
     {
         await LoginAs("analytiker@test.se");
-        var request = new CreateAdviceRequest(1, "Justering", "Låg",
-            DateOnly.FromDateTime(DateTime.Today.AddDays(5)), "Justera tomgångsvarvet på motorn.");
+        var request = new CreateAdviceRequest(1, "Justering", "Låg", "Justera tomgångsvarvet på motorn.");
         var response = await _client.PostAsJsonAsync("/api/service-advices", request);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var advice = await response.Content.ReadFromJsonAsync<AdviceResponse>();
+        Assert.Equal(DateOnly.FromDateTime(DateTime.Today.AddDays(30)), advice!.DueDate);
+    }
+
+    [Fact]
+    public async Task Analyst_CanRecallNewUnassignedAdvice()
+    {
+        await LoginAs("analytiker@test.se");
+        var create = await _client.PostAsJsonAsync("/api/service-advices",
+            new CreateAdviceRequest(1, "Kontroll", "Medel", "Kontrollera ett nytt mätvärde."));
+        var advice = await create.Content.ReadFromJsonAsync<AdviceResponse>();
+        var response = await _client.PutAsync($"/api/service-advices/{advice!.Id}/recall", null);
+        var recalled = await response.Content.ReadFromJsonAsync<AdviceResponse>();
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Återkallat", recalled!.Status);
     }
 
     [Fact]
@@ -81,8 +95,7 @@ public sealed class ApiTests : IClassFixture<ApiFactory>, IDisposable
     public async Task InvalidCreateRequest_Returns400()
     {
         await LoginAs("analytiker@test.se");
-        var request = new CreateAdviceRequest(1, "Kontroll", "Hög",
-            DateOnly.FromDateTime(DateTime.Today.AddDays(1)), "kort");
+        var request = new CreateAdviceRequest(1, "Kontroll", "Hög", "kort");
         var response = await _client.PostAsJsonAsync("/api/service-advices", request);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }

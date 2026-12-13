@@ -7,6 +7,7 @@ En enkel fullstacklösning där Volvo Pentas analytiker skickar serviceråd till
 - Säker inloggning med hashade lösenord och JWT.
 - Tre roller: analytiker, återförsäljarchef och tekniker.
 - Analytikern skapar råd och ser statistik.
+- Förfallodatum räknas automatiskt från prioritet, och ett otilldelat råd kan återkallas.
 - Återförsäljarchefen tilldelar eller skickar tillbaka råd med en kommentar.
 - Teknikern rapporterar utfall, åtgärd och arbetstid.
 - Flödet är `Skickat → Tilldelat → Rapporterat → Avslutat`.
@@ -55,7 +56,7 @@ dotnet test tests/ServiceAdvice.UnitTests/ServiceAdvice.UnitTests.csproj
 dotnet test tests/ServiceAdvice.IntegrationTests/ServiceAdvice.IntegrationTests.csproj
 ```
 
-Projektet innehåller 15 enhetstester och 8 integrationstester med `WebApplicationFactory`. GitHub Actions bygger backend och frontend och kör alla tester på varje pull request.
+Projektet innehåller 18 enhetstester och 9 integrationstester med `WebApplicationFactory`. GitHub Actions bygger backend och frontend och kör alla tester på varje pull request.
 
 ## Teknik och struktur
 

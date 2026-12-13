@@ -8,8 +8,8 @@
 - [x] React-vyer för alla tre roller med laddnings- och feltillstånd.
 - [x] Hashade lösenord, JWT och tre roller.
 - [x] Databehörighet per återförsäljare med 401, 403 och 404.
-- [x] 15 enhetstester.
-- [x] 8 integrationstester med `WebApplicationFactory`.
+- [x] 18 enhetstester.
+- [x] 9 integrationstester med `WebApplicationFactory`.
 - [x] Missbruksfall testas: anonym åtkomst, annan återförsäljares data och annan teknikers råd.
 - [x] GitHub Actions-fil som bygger och testar backend och frontend på pull requests.
 - [x] Kontroll utförd: inga kända sårbara NuGet-paket.

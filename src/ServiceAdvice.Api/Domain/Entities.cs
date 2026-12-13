@@ -13,6 +13,7 @@ public static class AdviceStatuses
     public const string Assigned = "Tilldelat";
     public const string Reported = "Rapporterat";
     public const string Closed = "Avslutat";
+    public const string Recalled = "Återkallat";
 }
 
 public sealed class Dealer
@@ -27,6 +28,7 @@ public sealed class Engine
 {
     public int Id { get; set; }
     public required string SerialNumber { get; set; }
+    public required string Segment { get; set; }
     public int DealerId { get; set; }
     public Dealer? Dealer { get; set; }
     public List<ServiceAdvice> ServiceAdvices { get; set; } = [];

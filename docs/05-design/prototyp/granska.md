@@ -7,5 +7,5 @@
 - Vad gjordes: Oljenivå och givare kontrollerades
 - Tidsåtgång: 25 minuter
 
-[Avsluta råd](analytiker.md) · [Behöver mer information](analytiker.md)
+[Avsluta råd](analytiker.md)
 
