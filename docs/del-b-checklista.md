@@ -19,12 +19,13 @@
 
 ## Kräver GitHub/publicering
 
-- [ ] Pusha branchen efter godkännande.
-- [ ] Skapa pull request som stänger rätt issue och kontrollera att CI är grön.
-- [ ] Uppdatera GitHub Project-status och ta en ny skärmbild.
-- [ ] Driftsätt appen offentligt och lägg länken i README.
-- [ ] Testa den publika appen med alla tre roller.
-- [ ] Slå samman färdiga pull requests och skapa taggen `v1.0`.
+- [x] Pusha branchen efter godkännande.
+- [x] Skapa pull request som stänger rätt issue och kontrollera att CI är grön.
+- [x] Uppdatera GitHub Project-status och ta en ny skärmbild.
+- [x] Driftsätt appen offentligt och lägg länken i README.
+- [x] Testa den publika appen med alla tre roller.
+- [x] Slå samman färdiga pull requests.
+- [ ] Skapa taggen `v1.0`.
 - [ ] Spela in demo, högst 5 minuter.
 - [ ] Lämna repo-, Project-, app- och prototyplänkarna i Learnpoint och DOJO.
 

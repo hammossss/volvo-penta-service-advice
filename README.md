@@ -75,7 +75,7 @@ React → Controllers → Services → EF Core → SQLite
 
 - [GitHub Project](https://github.com/users/hammossss/projects/1)
 - [Klickbar prototyp](docs/05-design/prototyp/start.md)
-- Driftsatt app: läggs till här efter publicering
+- [Driftsatt app](https://volvo-penta-service-advice.onrender.com)
 
 ## Del A-dokumentation
 
