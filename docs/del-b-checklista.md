@@ -25,8 +25,8 @@
 - [x] Driftsätt appen offentligt och lägg länken i README.
 - [x] Testa den publika appen med alla tre roller.
 - [x] Slå samman färdiga pull requests.
-- [ ] Skapa taggen `v1.0`.
-- [ ] Spela in demo, högst 5 minuter.
-- [ ] Lämna repo-, Project-, app- och prototyplänkarna i Learnpoint och DOJO.
+- [x] Skapa taggen `v1.0`.
+- [x] Spela in demo, högst 5 minuter.
+- [x] Lämna repo-, Project-, app- och prototyplänkarna samt videon i Learnpoint och DOJO.
 
 Inget i avsnittet ovan ska göras på GitHub utan ägarens uttryckliga godkännande.
