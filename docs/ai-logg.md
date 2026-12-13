@@ -21,7 +21,7 @@ ChatGPT/Codex användes som hjälpmedel.
 - Efter kundsvaren ändrade jag statusflödet till Skickat, Tilldelat, Rapporterat och Avslutat.
 - Jag såg till att återförsäljaren bestäms av motorn och att teknikern rapporterar ett fast utfall, åtgärd och tidsåtgång.
 - Efter lärarens återkoppling lade jag till automatiskt förfallodatum från prioritet, återkallning av otilldelade råd, motorsegment och uppgift om vem som skapade rådet.
-- Jag valde att behålla Skicka tillbaka eftersom det behövs när ett råd hamnar fel, men tog bort Behöver mer information eftersom det inte ingår i första versionen.
+- Jag valde att behålla Skicka tillbaka eftersom det behövs när ett råd hamnar fel, men tog bort 
 
 ## Det jag kontrollerar före inlämning
 
